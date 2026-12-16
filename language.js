@@ -12,8 +12,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const translations = {};
 
-    let currentLanguage = "en";
-
     async function loadTranslations(language) {
 
         if (!supportedLanguages.includes(language)) {
@@ -67,12 +65,81 @@ document.addEventListener("DOMContentLoaded", () => {
             const translatedText = getTranslation(data, key);
 
             if (typeof translatedText === "string") {
-
                 element.textContent = translatedText;
-
             }
 
         });
+    }
+
+    // Render Professional Experience
+
+    function renderExperience(data) {
+
+        const container = document.getElementById("experience-list");
+
+        if (!container) return;
+
+        const items = data.experience?.items;
+
+        if (!Array.isArray(items)) return;
+
+        const fragment = document.createDocumentFragment();
+
+        items.forEach((item) => {
+
+            const card = document.createElement("article");
+            card.className = "experience-item";
+
+            const company = document.createElement("h3");
+            company.textContent = item.company || "";
+
+            const position = document.createElement("p");
+            position.textContent = item.position || "";
+
+            const period = document.createElement("p");
+            period.textContent = item.period || "";
+
+            card.append(company, position, period);
+
+            fragment.appendChild(card);
+
+        });
+
+        container.replaceChildren(fragment);
+    }
+
+    // Render Skills and Expertise
+
+    function renderExpertise(data) {
+
+        const container = document.getElementById("expertise-list");
+
+        if (!container) return;
+
+        const items = data.expertise?.items;
+
+        if (!Array.isArray(items)) return;
+
+        const fragment = document.createDocumentFragment();
+
+        items.forEach((item) => {
+
+            const card = document.createElement("article");
+            card.className = "expertise-card";
+
+            const name = document.createElement("h3");
+            name.textContent = item.name || "";
+
+            const description = document.createElement("p");
+            description.textContent = item.description || "";
+
+            card.append(name, description);
+
+            fragment.appendChild(card);
+
+        });
+
+        container.replaceChildren(fragment);
     }
 
     function updateLanguageButtons(language) {
@@ -103,8 +170,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        currentLanguage = language;
-
         document.documentElement.lang = language;
 
         document.documentElement.dir =
@@ -113,6 +178,10 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.dataset.language = language;
 
         updateTextContent(data);
+
+        renderExperience(data);
+
+        renderExpertise(data);
 
         updateLanguageButtons(language);
 
@@ -126,9 +195,13 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         try {
+
             localStorage.setItem("muataz-language", language);
+
         } catch (error) {
+
             console.warn("Language preference could not be saved.");
+
         }
     }
 
@@ -153,7 +226,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
     } catch (error) {
+
         console.warn("Saved language preference could not be read.");
+
     }
 
     setLanguage(savedLanguage);
