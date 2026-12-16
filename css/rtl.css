@@ -1,0 +1,101 @@
+
+/* =========================================
+   MUATAZ | Arabic RTL Layout
+   ========================================= */
+
+/* 1. Arabic Language Direction */
+
+html[dir="rtl"] {
+    direction: rtl;
+}
+
+html[dir="rtl"] body {
+    text-align: right;
+    font-family: Tahoma, Arial, sans-serif;
+}
+
+/* 2. Header */
+
+html[dir="rtl"] .header-content {
+    flex-direction: row;
+}
+
+html[dir="rtl"] .main-nav {
+    direction: rtl;
+}
+
+/* 3. Hero Section */
+
+html[dir="rtl"] .hero-content {
+    direction: rtl;
+}
+
+html[dir="rtl"] .hero-text {
+    text-align: right;
+}
+
+html[dir="rtl"] .hero-actions,
+html[dir="rtl"] .cv-actions {
+    justify-content: flex-start;
+}
+
+/* 4. Section Text */
+
+html[dir="rtl"] .section-title,
+html[dir="rtl"] .eyebrow {
+    text-align: right;
+}
+
+/* 5. Cards */
+
+html[dir="rtl"] .experience-item,
+html[dir="rtl"] .expertise-card,
+html[dir="rtl"] .project-info,
+html[dir="rtl"] .contact-item {
+    text-align: right;
+}
+
+/* 6. Mixed Direction Content */
+
+html[dir="rtl"] .contact-item a,
+html[dir="rtl"] .contact-item p,
+html[dir="rtl"] .project-links,
+html[dir="rtl"] .language-switch {
+    unicode-bidi: plaintext;
+}
+
+/* Keep phone numbers and email addresses readable */
+
+html[dir="rtl"] [dir="ltr"] {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+}
+
+/* 7. Footer */
+
+html[dir="rtl"] .site-footer {
+    text-align: center;
+}
+
+/* 8. Mobile RTL */
+
+@media (max-width: 600px) {
+    html[dir="rtl"] .hero-content {
+        text-align: center;
+    }
+
+    html[dir="rtl"] .hero-text {
+        text-align: center;
+    }
+
+    html[dir="rtl"] .hero-actions,
+    html[dir="rtl"] .cv-actions {
+        justify-content: center;
+    }
+
+    html[dir="rtl"] .section-title,
+    html[dir="rtl"] .eyebrow {
+        text-align: right;
+    }
+}
