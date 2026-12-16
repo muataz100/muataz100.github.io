@@ -13,7 +13,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     let projects = [];
-
     let currentLanguage = "en";
 
     async function loadProjects() {
@@ -49,24 +48,28 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const languageData = project[currentLanguage];
 
-        if (languageData && languageData[field]) {
+        if (languageData && typeof languageData[field] === "string") {
             return languageData[field];
         }
 
-        return project[field] || "";
+        return "";
     }
 
     function renderProjects() {
 
         projectsContainer.replaceChildren();
 
+        projectsContainer.dir =
+            currentLanguage === "ar" ? "rtl" : "ltr";
+
         projects.forEach((project) => {
 
             const projectCard = document.createElement("article");
 
             projectCard.className = "project-card";
-
             projectCard.dataset.projectId = project.id || "";
+
+            // Project Screenshot
 
             const imagePath = project.image || "";
 
@@ -79,9 +82,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 const image = document.createElement("img");
 
                 image.src = imagePath;
-
                 image.alt = getProjectText(project, "title");
-
                 image.loading = "lazy";
 
                 image.addEventListener("error", () => {
@@ -89,15 +90,19 @@ document.addEventListener("DOMContentLoaded", async () => {
                 });
 
                 imageWrapper.appendChild(image);
-
                 projectCard.appendChild(imageWrapper);
 
             }
 
+            // Project Information
+
+            const projectInfo = document.createElement("div");
+
+            projectInfo.className = "project-info";
+
             const category = document.createElement("p");
 
             category.className = "project-category";
-
             category.textContent = getProjectText(project, "category");
 
             const title = document.createElement("h3");
@@ -107,10 +112,11 @@ document.addEventListener("DOMContentLoaded", async () => {
             const description = document.createElement("p");
 
             description.className = "project-description";
-
             description.textContent = getProjectText(project, "description");
 
-            projectCard.append(category, title, description);
+            projectInfo.append(category, title, description);
+
+            // Project Demo Video
 
             const videoPath = project.video || "";
 
@@ -119,25 +125,24 @@ document.addEventListener("DOMContentLoaded", async () => {
                 const video = document.createElement("video");
 
                 video.className = "project-video";
-
                 video.controls = true;
-
                 video.preload = "metadata";
-
                 video.src = videoPath;
 
-                video.setAttribute("aria-label", title.textContent);
+                video.setAttribute(
+                    "aria-label",
+                    getProjectText(project, "title")
+                );
 
-                projectCard.appendChild(video);
+                projectInfo.appendChild(video);
 
             }
+
+            projectCard.appendChild(projectInfo);
 
             projectsContainer.appendChild(projectCard);
 
         });
-
-        projectsContainer.dir =
-            currentLanguage === "ar" ? "rtl" : "ltr";
     }
 
     document.addEventListener("languageChanged", (event) => {
