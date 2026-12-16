@@ -17,7 +17,7 @@ html[dir="rtl"] body {
 /* 2. Header */
 
 html[dir="rtl"] .header-content {
-    flex-direction: row;
+    direction: rtl;
 }
 
 html[dir="rtl"] .main-nav {
@@ -50,7 +50,7 @@ html[dir="rtl"] .eyebrow {
 
 html[dir="rtl"] .experience-item,
 html[dir="rtl"] .expertise-card,
-html[dir="rtl"] .project-info,
+html[dir="rtl"] .project-card,
 html[dir="rtl"] .contact-item {
     text-align: right;
 }
@@ -96,6 +96,13 @@ html[dir="rtl"] .site-footer {
 
     html[dir="rtl"] .section-title,
     html[dir="rtl"] .eyebrow {
+        text-align: right;
+    }
+
+    html[dir="rtl"] .experience-item,
+    html[dir="rtl"] .expertise-card,
+    html[dir="rtl"] .project-card,
+    html[dir="rtl"] .contact-item {
         text-align: right;
     }
 }
