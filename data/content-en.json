@@ -1,0 +1,59 @@
+{
+  "language": "en",
+  "hero": {
+    "name": "MUATAZ",
+    "title": "Data Analyst",
+    "subtitle": "Turning Data into Meaningful Insights",
+    "description": "Accounting professional with practical experience in financial reporting, data analysis, and developing interactive Power BI dashboards."
+  },
+  "about": {
+    "title": "About Me",
+    "description": "I have a strong background in accounting, with practical experience in financial reporting and data analysis. I focus on transforming financial data into clear, meaningful insights through Microsoft Power BI."
+  },
+  "sections": {
+    "experience": "Professional Experience",
+    "expertise": "Data Analytics & Expertise",
+    "projects": "Power BI Projects",
+    "contact": "Contact"
+  },
+  "skills": [
+    {
+      "name": "Microsoft Power BI",
+      "description": "Primary tool for data analysis, interactive dashboards, and business reporting."
+    },
+    {
+      "name": "Microsoft Excel",
+      "description": "Good working knowledge of Microsoft Excel, with the ability to automate recurring data preparation and analysis tasks, reducing repetitive manual work and improving efficiency."
+    },
+    {
+      "name": "ERP Systems",
+      "description": "Familiarity with enterprise resource planning systems and accounting environments."
+    }
+  ],
+  "experience": [
+    {
+      "company": "Dunkin' Donuts – KSA",
+      "position": "Internal Auditor",
+      "period": "October 2012 – December 2019"
+    },
+    {
+      "company": "Aljomaih Holding Company",
+      "position": "Financial Reports Department",
+      "period": "January 2007 – September 2012"
+    },
+    {
+      "company": "Al Yamama Hotel",
+      "position": "Accountant",
+      "period": "2002 – 2007"
+    },
+    {
+      "company": "Mubarak Accounting, Auditing & Financial Consultancy Office",
+      "position": "Assistant Auditor",
+      "period": "2000 – 2001"
+    }
+  ],
+  "learning": {
+    "title": "Learning & Development",
+    "description": "Continuously developing data analytics and business intelligence skills while seeking freelance opportunities."
+  }
+}
