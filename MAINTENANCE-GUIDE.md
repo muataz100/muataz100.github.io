@@ -2,21 +2,27 @@
 
 ## 1. Project Overview
 
-This repository contains the personal professional portfolio website for MUATAZ.
+This repository contains the personal professional portfolio website for **MUATAZ**.
 
-**Professional Title:** Data Analyst
+**Professional Identity:** MUATAZ | Data Analyst
 
-The website is designed to present professional experience, data analytics skills, Power BI projects, learning journey, CV documents, and contact information.
+The website presents:
+- Professional experience.
+- Data analytics skills and expertise.
+- Five Power BI portfolio projects.
+- Learning journey.
+- English and Arabic CV documents.
+- Contact information.
 
 The website supports:
-- English (LTR)
-- Arabic (RTL)
-- Responsive layouts for desktop, tablet, and mobile devices.
+- English (LTR).
+- Arabic (RTL).
+- Responsive layouts for desktop, tablet, and mobile.
 - A dark visual identity using charcoal, olive, and subtle gold accents.
 
 ## 2. Project Architecture
 
-The project follows a modular structure to keep content, presentation, and functionality separate.
+The project follows a modular architecture that separates content, presentation, and functionality.
 
 ```text
 /
@@ -42,18 +48,24 @@ The project follows a modular structure to keep content, presentation, and funct
 └── MAINTENANCE-GUIDE.md
 ```
 
+Keep this structure organized and preserve file paths unless all related references are updated.
+
 ## 3. Updating Website Content
 
 Website text and information should be maintained in the appropriate JSON files whenever possible.
 
 - `content-en.json`: English website content.
 - `content-ar.json`: Arabic website content.
-- `projects.json`: Power BI project information.
-- `settings.json`: Contact details and general settings.
+- `projects.json`: Power BI project information in both languages.
+- `settings.json`: Contact details and general website settings.
 
-Keep the structure of the English and Arabic content files consistent.
+Keep the English and Arabic content structures consistent.
 
-Ensure JSON syntax remains valid after every edit.
+When adding or modifying content:
+- Preserve existing JSON keys unless the related JavaScript and HTML are updated.
+- Maintain valid JSON syntax.
+- Ensure both language versions contain equivalent information.
+- Do not introduce unsupported professional claims or skills.
 
 ## 4. Managing Power BI Projects
 
@@ -61,17 +73,52 @@ Project information is maintained in:
 
 `data/projects.json`
 
-Each project may include:
-- Project ID
-- Project title
-- Description
-- Category
-- Screenshot image path
-- Demo video path
+The file uses a `projects` array. Each project contains:
 
-Use genuine project screenshots and demo videos only.
+- `id`: Unique project identifier.
+- `en`: English project content.
+- `ar`: Arabic project content.
+- `image`: Screenshot image path.
+- `video`: Demo video path or supported video reference.
 
-Do not use placeholder images as representations of completed dashboards.
+Both language objects contain:
+- `title`
+- `description`
+- `category`
+
+Example:
+
+```json
+{
+  "id": "example-project",
+  "en": {
+    "title": "Example Dashboard",
+    "description": "English project description.",
+    "category": "Financial Analytics"
+  },
+  "ar": {
+    "title": "لوحة معلومات تجريبية",
+    "description": "وصف المشروع باللغة العربية.",
+    "category": "التحليل المالي"
+  },
+  "image": "",
+  "video": ""
+}
+```
+
+Important:
+- Preserve unique project IDs.
+- Provide both English and Arabic content.
+- Use genuine project screenshots and demo videos only.
+- Do not present placeholder images as completed dashboards.
+- Update the corresponding media paths when genuine assets become available.
+
+The five approved portfolio projects are:
+1. Accounts Receivable Dashboard.
+2. Hospitality Dashboard.
+3. Healthcare Dashboard.
+4. Construction & Projects Dashboard.
+5. Financial Statements Dashboard.
 
 ## 5. Managing Images and Videos
 
@@ -83,13 +130,15 @@ Store video-related assets in:
 
 `assets/videos/`
 
-For large MP4 videos, use a suitable external video hosting service and embed the video in the website rather than committing large video files directly to GitHub.
+Use genuine, optimized images.
 
-Keep image sizes optimized for website performance.
+For large MP4 files, use a suitable external video hosting service and embed the video rather than committing large video files directly to GitHub.
+
+Keep media paths consistent with the project data and test all media references after updates.
 
 ## 6. Managing CV Documents
 
-Store the two CV versions in:
+Store CV documents in:
 
 `assets/cv/`
 
@@ -100,66 +149,107 @@ Expected filenames:
 
 Both documents should support viewing and downloading.
 
-The Arabic version must preserve correct RTL layout and readable Arabic text.
+Requirements:
+- The Arabic CV must preserve correct RTL layout.
+- Text should remain selectable and readable.
+- Both documents should be checked after replacement.
+- Do not change filenames without updating the references in `index.html`.
 
 ## 7. CSS and Design Maintenance
 
-- `style.css`: Main website styles and shared design rules.
-- `responsive.css`: Responsive behavior across screen sizes.
+- `style.css`: Main website styles, design tokens, and shared components.
+- `responsive.css`: Responsive layouts for different screen sizes.
 - `rtl.css`: Arabic-specific direction and layout rules.
 
-Use centralized CSS variables for colors, typography, spacing, borders, and visual effects.
+Use centralized CSS variables for:
+- Colors.
+- Typography.
+- Spacing.
+- Borders and radii.
+- Shadows.
+- Transitions.
 
-Avoid unnecessary duplication of CSS rules.
+Avoid unnecessary duplication and conflicting CSS rules.
+
+Preserve the charcoal, olive, and subtle gold visual identity.
 
 ## 8. JavaScript Maintenance
 
-- `main.js`: Main website behavior and navigation.
-- `language.js`: Language selection and direction handling.
-- `projects.js`: Project data loading and display.
-- `contact.js`: Contact information handling.
+- `main.js`: General website initialization, copyright year, and navigation behavior.
+- `language.js`: Translation loading, language selection, and LTR/RTL direction handling.
+- `projects.js`: Loading and rendering project information from `projects.json`.
+- `contact.js`: Loading and rendering contact information from `settings.json`.
 
-Keep JavaScript modules focused on their specific responsibilities.
+Keep each file focused on its assigned responsibility.
 
-## 9. Language and Accessibility Testing
+When changing JSON structures, review the JavaScript that reads those structures to prevent integration errors.
 
-After changes, verify:
+## 9. Approved Skills and Professional Accuracy
+
+The approved skills presented on the website are:
+
+1. Microsoft Power BI – Primary tool for data analysis and dashboard development.
+2. Microsoft Excel – Good working knowledge, including automation of recurring data preparation and analysis tasks.
+3. ERP Systems – Familiarity with enterprise resource planning systems and accounting environments.
+
+Do not add unsupported skills, qualifications, certifications, or professional claims.
+
+## 10. Language and Accessibility Testing
+
+Verify that:
 
 - English displays correctly in LTR direction.
 - Arabic displays correctly in RTL direction.
 - Arabic letters connect correctly.
-- Numbers, phone numbers, and international dialing codes display correctly.
+- Phone numbers and email addresses remain readable.
+- International dialing codes display in the correct order.
 - Navigation and interactive elements work in both languages.
+- Keyboard focus is visible.
 - Text remains readable on all screen sizes.
+- Reduced-motion preferences are respected.
 
-## 10. Testing and Quality Assurance
+## 11. Testing and Quality Assurance
 
 Before publishing changes, verify:
 
 - All website links work.
-- JSON files load correctly.
-- Images and videos display correctly.
+- All JSON files contain valid syntax.
+- English and Arabic content structures are consistent.
+- All five projects display correctly in both languages.
+- Contact information is accurate.
+- Images and videos load correctly when available.
 - Both CV documents open and download correctly.
 - No missing files or broken asset paths exist.
+- No horizontal overflow occurs on mobile devices.
 - The website works on desktop, tablet, and mobile.
+- The complete website content remains professionally accurate.
 
-## 11. Hosting and Future Development
+## 12. Hosting and Future Development
 
-The website currently uses GitHub Pages for personal portfolio hosting.
+The website is intended for personal portfolio hosting through GitHub Pages, subject to GitHub's applicable terms and usage policies.
 
-GitHub Pages is a static hosting service. Features requiring server-side processing, user accounts, databases, secure authentication, or payment processing require suitable backend infrastructure and additional development.
+GitHub Pages provides static website hosting.
 
-The modular architecture is intended to make future maintenance and migration to suitable hosting infrastructure easier.
+Features requiring server-side processing, user accounts, databases, secure authentication, payment processing, or other backend services require suitable infrastructure and additional development.
 
-## 12. General Maintenance Principles
+The modular architecture is designed to make future maintenance and migration to suitable hosting infrastructure easier.
+
+Future expansion must not assume that backend functionality is automatically available through GitHub Pages.
+
+## 13. General Maintenance Principles
 
 1. Keep the project modular and organized.
 2. Separate content from design and functionality.
 3. Preserve existing file paths unless related references are updated.
 4. Maintain consistent English and Arabic content structures.
-5. Test changes before publishing.
-6. Document significant architectural changes.
-7. Avoid unnecessary dependencies and complexity.
+5. Use genuine project media only.
+6. Protect the accuracy of professional information.
+7. Test changes before publishing.
+8. Document significant architectural changes.
+9. Avoid unnecessary dependencies and complexity.
+10. Keep the website maintainable and transferable to future developers.
+
+---
 
 **Project:** MUATAZ Personal Portfolio  
 **Professional Identity:** MUATAZ | Data Analyst
