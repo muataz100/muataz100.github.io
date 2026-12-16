@@ -9,7 +9,7 @@
     "projects": "Projects",
     "contact": "Contact"
   },
-  "language": {
+  "languageSwitch": {
     "prompt": "Select Language"
   },
   "hero": {
