@@ -17,8 +17,8 @@
     --color-gold: #c4a66a;
 
     --color-text: #f2f0e8;
-    --color-text-muted: #b9b8ad;
-    --color-border: rgba(196, 166, 106, 0.2);
+    --color-text-muted: #c5c4b9;
+    --color-border: rgba(196, 166, 106, 0.25);
 
     --font-main: Arial, Helvetica, sans-serif;
 
@@ -34,7 +34,7 @@
     --transition: 0.3s ease;
 }
 
-/* 2. Reset */
+/* 2. Reset and Base */
 
 * {
     margin: 0;
@@ -44,10 +44,11 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 100px;
+    scroll-padding-top: 110px;
 }
 
 body {
+    min-width: 320px;
     font-family: var(--font-main);
     background: var(--color-bg);
     color: var(--color-text);
@@ -60,11 +61,19 @@ a {
     text-decoration: none;
 }
 
-button {
+button,
+input,
+textarea,
+select {
     font: inherit;
 }
 
-img {
+button {
+    cursor: pointer;
+}
+
+img,
+video {
     max-width: 100%;
     display: block;
 }
@@ -76,6 +85,7 @@ img {
 
 .section {
     padding: 100px 0;
+    scroll-margin-top: 110px;
 }
 
 .section-alt {
@@ -88,14 +98,15 @@ img {
     position: sticky;
     top: 0;
     z-index: 1000;
-    height: var(--header-height);
+    min-height: var(--header-height);
     background: rgba(23, 25, 20, 0.96);
     border-bottom: 1px solid var(--color-border);
     backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
 }
 
 .header-content {
-    height: 100%;
+    min-height: var(--header-height);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -103,6 +114,7 @@ img {
 }
 
 .logo {
+    flex-shrink: 0;
     font-size: 1.8rem;
     font-weight: 800;
     letter-spacing: 2px;
@@ -133,6 +145,7 @@ img {
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-shrink: 0;
     font-size: 0.78rem;
     color: var(--color-text-muted);
 }
@@ -143,7 +156,6 @@ img {
     color: var(--color-text);
     padding: 5px 10px;
     border-radius: 20px;
-    cursor: pointer;
     transition: all var(--transition);
 }
 
@@ -201,6 +213,11 @@ img {
     margin-bottom: 30px;
 }
 
+.hero-subtitle {
+    color: var(--color-gold) !important;
+    font-weight: 600;
+}
+
 .hero-actions,
 .cv-actions {
     display: flex;
@@ -219,6 +236,7 @@ img {
     border: 1px solid transparent;
     transition: all var(--transition);
     cursor: pointer;
+    text-align: center;
 }
 
 .btn-primary {
@@ -323,11 +341,12 @@ img {
 
 .expertise-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
 }
 
 .expertise-card {
+    min-width: 0;
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-medium);
@@ -354,30 +373,30 @@ img {
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 25px;
     margin-top: 35px;
 }
 
 .project-card {
+    min-width: 0;
     overflow: hidden;
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-medium);
-    transition: transform var(--transition);
+    transition: transform var(--transition), border-color var(--transition);
 }
 
 .project-card:hover {
     transform: translateY(-5px);
+    border-color: var(--color-gold);
 }
 
 .project-image {
+    width: 100%;
     aspect-ratio: 16 / 9;
+    overflow: hidden;
     background: var(--color-surface-light);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--color-text-muted);
 }
 
 .project-image img {
@@ -386,25 +405,34 @@ img {
     object-fit: cover;
 }
 
-.project-info {
-    padding: 24px;
-}
-
-.project-info h3 {
+.project-category {
+    margin: 22px 24px 8px;
     color: var(--color-gold);
-    margin-bottom: 10px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 
-.project-info p {
+.project-card > h3 {
+    margin: 0 24px 12px;
+    color: var(--color-gold);
+    font-size: 1.25rem;
+    line-height: 1.4;
+}
+
+.project-description {
+    margin: 0 24px 24px;
     color: var(--color-text-muted);
     font-size: 0.92rem;
-    margin-bottom: 18px;
+    line-height: 1.7;
 }
 
-.project-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+.project-video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    object-fit: contain;
+    margin-top: 10px;
 }
 
 /* 9. CV */
@@ -417,12 +445,13 @@ img {
 
 .contact-details {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
     margin-top: 30px;
 }
 
 .contact-item {
+    min-width: 0;
     padding: 20px;
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -459,7 +488,7 @@ img {
     font-size: 0.85rem;
 }
 
-/* 12. General Effects */
+/* 12. General Effects and Accessibility */
 
 ::selection {
     background: var(--color-olive);
@@ -469,4 +498,35 @@ img {
 :focus-visible {
     outline: 2px solid var(--color-gold);
     outline-offset: 4px;
+}
+
+.project-card,
+.experience-item,
+.expertise-card,
+.contact-item,
+.btn,
+.main-nav a,
+.language-switch button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* 13. Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .project-card:hover,
+    .experience-item:hover,
+    .expertise-card:hover,
+    .btn-primary:hover,
+    .btn-outline:hover {
+        transform: none;
+    }
 }
