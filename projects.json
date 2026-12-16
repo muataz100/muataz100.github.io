@@ -1,0 +1,44 @@
+{
+  "projects": [
+    {
+      "id": "accounts-receivable",
+      "title": "Accounts Receivable Dashboard",
+      "description": "An interactive Power BI dashboard designed to monitor customer accounts, outstanding balances, collections, and receivables performance.",
+      "category": "Financial Analytics",
+      "image": "",
+      "video": ""
+    },
+    {
+      "id": "hospitality",
+      "title": "Hospitality Dashboard",
+      "description": "A Power BI dashboard designed to analyze hospitality operations, monitor key performance indicators, and support operational decision-making.",
+      "category": "Hospitality Analytics",
+      "image": "",
+      "video": ""
+    },
+    {
+      "id": "healthcare",
+      "title": "Healthcare Dashboard",
+      "description": "A Power BI dashboard designed to present healthcare data, monitor operational indicators, and provide clear analytical insights.",
+      "category": "Healthcare Analytics",
+      "image": "",
+      "video": ""
+    },
+    {
+      "id": "construction-projects",
+      "title": "Construction & Projects Dashboard",
+      "description": "A Power BI dashboard designed to monitor construction and project-related data, analyze performance, and support project management decisions.",
+      "category": "Construction Analytics",
+      "image": "",
+      "video": ""
+    },
+    {
+      "id": "financial-statements",
+      "title": "Financial Statements Dashboard",
+      "description": "A financial Power BI dashboard designed to analyze financial statements, monitor revenues and expenses, and provide insights into financial performance.",
+      "category": "Financial Analytics",
+      "image": "",
+      "video": ""
+    }
+  ]
+}
