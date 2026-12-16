@@ -65,7 +65,15 @@ document.addEventListener("DOMContentLoaded", () => {
             const translatedText = getTranslation(data, key);
 
             if (typeof translatedText === "string") {
+
                 element.textContent = translatedText;
+
+                if (element.classList.contains("eyebrow")) {
+
+                    element.hidden = translatedText.trim() === "";
+
+                }
+
             }
 
         });
