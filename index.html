@@ -17,6 +17,7 @@
 
     <header class="site-header">
         <div class="container header-content">
+
             <a href="#home" class="logo">MUATAZ<span>.</span></a>
 
             <nav class="main-nav" aria-label="Main navigation">
@@ -29,10 +30,11 @@
             </nav>
 
             <div class="language-switch" aria-label="Language selection">
-                <span data-i18n="language.prompt">Select Language</span>
+                <span data-i18n="languageSwitch.prompt">Select Language</span>
                 <button type="button" data-language="en">English</button>
                 <button type="button" data-language="ar">Arabic</button>
             </div>
+
         </div>
     </header>
 
@@ -40,33 +42,44 @@
 
         <section id="home" class="hero section">
             <div class="container hero-content">
+
                 <div class="hero-text">
+
                     <p class="eyebrow" data-i18n="hero.eyebrow">
-                        DATA ANALYTICS & BUSINESS INTELLIGENCE
+                        ACCOUNTING & DATA ANALYTICS
                     </p>
 
                     <h1>
                         <span data-i18n="hero.greeting">Hello, I'm</span>
-                        <span class="accent-text">MUATAZ</span>
+                        <span class="accent-text" data-i18n="hero.name">MUATAZ</span>
                     </h1>
 
                     <h2 data-i18n="hero.title">Data Analyst</h2>
 
+                    <p class="hero-subtitle" data-i18n="hero.subtitle">
+                        Turning Data into Meaningful Insights
+                    </p>
+
                     <p data-i18n="hero.description">
-                        Transforming financial and business data into meaningful
-                        insights through analysis and interactive dashboards.
+                        Accounting professional with practical experience in
+                        financial reporting, data analysis, and developing
+                        interactive Power BI dashboards.
                     </p>
 
                     <div class="hero-actions">
-                        <a href="#projects" class="btn btn-primary"
+
+                        <a href="#projects"
+                           class="btn btn-primary"
                            data-i18n="hero.projects">
                             Explore My Projects
                         </a>
 
-                        <a href="#contact" class="btn btn-outline"
+                        <a href="#contact"
+                           class="btn btn-outline"
                            data-i18n="hero.contact">
                             Get in Touch
                         </a>
+
                     </div>
                 </div>
 
@@ -77,54 +90,68 @@
                         <small>PROFILE PHOTO</small>
                     </div>
                 </div>
+
             </div>
         </section>
 
         <section id="about" class="section">
             <div class="container">
-                <p class="eyebrow" data-i18n="about.eyebrow">GET TO KNOW ME</p>
-                <h2 class="section-title" data-i18n="about.title">About Me</h2>
+
+                <p class="eyebrow" data-i18n="about.eyebrow">
+                    ABOUT ME
+                </p>
+
+                <h2 class="section-title" data-i18n="about.title">
+                    About Me
+                </h2>
 
                 <p data-i18n="about.description">
                     I have a strong background in accounting, with practical
-                    experience in data analysis and building financial dashboards.
-                    My focus is on using Microsoft Power BI to turn complex data
-                    into clear and useful business insights.
+                    experience in financial reporting and data analysis.
                 </p>
+
             </div>
         </section>
 
         <section id="experience" class="section section-alt">
             <div class="container">
+
                 <p class="eyebrow" data-i18n="experience.eyebrow">
-                    PROFESSIONAL BACKGROUND
+                    CAREER BACKGROUND
                 </p>
+
                 <h2 class="section-title" data-i18n="experience.title">
                     Professional Experience
                 </h2>
 
                 <div id="experience-list" class="experience-list"></div>
+
             </div>
         </section>
 
         <section id="expertise" class="section">
             <div class="container">
+
                 <p class="eyebrow" data-i18n="expertise.eyebrow">
-                    TOOLS & KNOWLEDGE
+                    SKILLS & TOOLS
                 </p>
+
                 <h2 class="section-title" data-i18n="expertise.title">
                     Data Analytics & Expertise
                 </h2>
 
                 <div id="expertise-list" class="expertise-grid"></div>
+
             </div>
         </section>
 
         <section id="projects" class="section section-alt">
             <div class="container">
+
                 <p class="eyebrow" data-i18n="projects.eyebrow">
-                    SELECTED WORK
+                    PORTFOLIO
                 </p>
+
                 <h2 class="section-title" data-i18n="projects.title">
                     Power BI Projects
                 </h2>
@@ -134,19 +161,23 @@
                 </p>
 
                 <div id="projects-list" class="projects-grid"></div>
+
             </div>
         </section>
 
         <section id="cv" class="section">
             <div class="container">
+
                 <p class="eyebrow" data-i18n="cv.eyebrow">
-                    MY PROFESSIONAL PROFILE
+                    MY RESUME
                 </p>
+
                 <h2 class="section-title" data-i18n="cv.title">
                     Curriculum Vitae
                 </h2>
 
                 <div class="cv-actions">
+
                     <a href="assets/cv/Muataz_Osman_CV_EN.pdf"
                        class="btn btn-primary"
                        target="_blank"
@@ -163,26 +194,37 @@
                     </a>
 
                     <a href="assets/cv/Muataz_Osman_CV_AR.pdf"
-                       class="btn btn-outline"
+                       class="btn btn-primary"
                        target="_blank"
                        rel="noopener"
-                       data-i18n="cv.arabic">
-                        Arabic CV
+                       data-i18n="cv.viewArabic">
+                        View Arabic CV
                     </a>
+
+                    <a href="assets/cv/Muataz_Osman_CV_AR.pdf"
+                       class="btn btn-outline"
+                       download
+                       data-i18n="cv.downloadArabic">
+                        Download Arabic CV
+                    </a>
+
                 </div>
             </div>
         </section>
 
         <section id="contact" class="section section-alt">
             <div class="container">
+
                 <p class="eyebrow" data-i18n="contact.eyebrow">
-                    LET'S CONNECT
+                    GET IN TOUCH
                 </p>
+
                 <h2 class="section-title" data-i18n="contact.title">
                     Contact
                 </h2>
 
                 <div id="contact-details" class="contact-details"></div>
+
             </div>
         </section>
 
@@ -190,10 +232,12 @@
 
     <footer class="site-footer">
         <div class="container">
+
             <p>
                 © <span id="current-year"></span> MUATAZ.
                 <span data-i18n="footer.rights">All rights reserved.</span>
             </p>
+
         </div>
     </footer>
 
@@ -204,4 +248,3 @@
 
 </body>
 </html>
-
