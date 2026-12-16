@@ -1,6 +1,7 @@
+
 /* =========================================
    MUATAZ | Contact Management
-   Contact Information
+   Bilingual Contact Information
    ========================================= */
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -11,15 +12,93 @@ document.addEventListener("DOMContentLoaded", async () => {
         return;
     }
 
-    try {
-        const response = await fetch("data/settings.json");
+    let contact = null;
 
-        if (!response.ok) {
-            throw new Error("Unable to load contact information.");
+    let currentLanguage = "en";
+
+    const contactLabels = {
+        en: {
+            email: "Email",
+            phone: "Phone",
+            whatsapp: "WhatsApp",
+            location: "Location"
+        },
+        ar: {
+            email: "البريد الإلكتروني",
+            phone: "الهاتف",
+            whatsapp: "واتساب",
+            location: "الموقع"
+        }
+    };
+
+    function createContactItem(type, value) {
+
+        const item = document.createElement("div");
+
+        item.className = "contact-item";
+
+        const heading = document.createElement("h3");
+
+        heading.textContent = contactLabels[currentLanguage][type];
+
+        const content = document.createElement("p");
+
+        if (type === "email") {
+
+            const link = document.createElement("a");
+
+            link.href = `mailto:${value}`;
+
+            link.textContent = value;
+
+            link.dir = "ltr";
+
+            content.appendChild(link);
+
+        } else if (type === "phone") {
+
+            const link = document.createElement("a");
+
+            link.href = `tel:${value.replace(/[^\d+]/g, "")}`;
+
+            link.textContent = value;
+
+            link.dir = "ltr";
+
+            content.appendChild(link);
+
+        } else if (type === "whatsapp") {
+
+            const link = document.createElement("a");
+
+            const whatsappNumber = value.replace(/\D/g, "");
+
+            link.href = `https://wa.me/${whatsappNumber}`;
+
+            link.target = "_blank";
+
+            link.rel = "noopener noreferrer";
+
+            link.textContent = value;
+
+            link.dir = "ltr";
+
+            content.appendChild(link);
+
+        } else {
+
+            content.textContent = value;
+
+            content.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+
         }
 
-        const settings = await response.json();
-        const contact = settings.contact;
+        item.append(heading, content);
+
+        return item;
+    }
+
+    function renderContact() {
 
         if (!contact) {
             return;
@@ -27,31 +106,74 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         contactContainer.replaceChildren();
 
-        const contactItems = [
-            { label: "Email", value: contact.email },
-            { label: "Phone", value: contact.phone },
-            { label: "WhatsApp", value: contact.whatsapp },
-            { label: "Location", value: contact.location }
+        const contactTypes = [
+            "email",
+            "phone",
+            "whatsapp",
+            "location"
         ];
 
-        contactItems.forEach((item) => {
+        contactTypes.forEach((type) => {
 
-            if (!item.value) {
+            const value = contact[type];
+
+            if (!value) {
                 return;
             }
 
-            const paragraph = document.createElement("p");
-            const strong = document.createElement("strong");
+            const item = createContactItem(type, value);
 
-            strong.textContent = `${item.label}: `;
-            paragraph.append(strong, document.createTextNode(item.value));
-
-            contactContainer.appendChild(paragraph);
+            contactContainer.appendChild(item);
 
         });
 
-    } catch (error) {
-        console.error("Contact loading error:", error);
+        contactContainer.dir =
+            currentLanguage === "ar" ? "rtl" : "ltr";
     }
+
+    async function loadContact() {
+
+        try {
+
+            const response = await fetch("data/settings.json");
+
+            if (!response.ok) {
+                throw new Error("Unable to load contact information.");
+            }
+
+            const settings = await response.json();
+
+            if (!settings.contact) {
+                throw new Error("Contact information is missing.");
+            }
+
+            contact = settings.contact;
+
+            renderContact();
+
+        } catch (error) {
+
+            console.error("Contact loading error:", error);
+
+            contactContainer.replaceChildren();
+
+        }
+    }
+
+    document.addEventListener("languageChanged", (event) => {
+
+        const language = event.detail?.language;
+
+        if (language !== "en" && language !== "ar") {
+            return;
+        }
+
+        currentLanguage = language;
+
+        renderContact();
+
+    });
+
+    await loadContact();
 
 });
