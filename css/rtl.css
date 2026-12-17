@@ -34,9 +34,31 @@ html[dir="rtl"] .hero-text {
     text-align: right;
 }
 
+/* Desktop: Text, Dashboard, Personal Photo */
+
+html[dir="rtl"] .hero-dashboard {
+    min-width: 0;
+}
+
 html[dir="rtl"] .hero-actions,
 html[dir="rtl"] .cv-actions {
     justify-content: flex-start;
+}
+
+/* Tablet and Mobile: Personal Photo, Dashboard, Text */
+
+@media (max-width: 900px) {
+    html[dir="rtl"] .hero-image {
+        order: -1;
+    }
+
+    html[dir="rtl"] .hero-dashboard {
+        order: 0;
+    }
+
+    html[dir="rtl"] .hero-text {
+        order: 1;
+    }
 }
 
 /* 4. Section Text */
