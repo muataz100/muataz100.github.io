@@ -134,9 +134,29 @@ video {
 }
 
 .main-nav a {
+    position: relative;
     color: var(--color-text-muted);
     font-size: 0.88rem;
     transition: color var(--transition);
+}
+
+/* Active Navigation Underline */
+
+.main-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 2px;
+    background-color: #FF8000;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--transition);
+}
+
+.main-nav a.is-active::after {
+    transform: scaleX(1);
 }
 
 .main-nav a:hover {
