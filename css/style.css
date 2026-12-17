@@ -202,11 +202,17 @@ video {
         );
 }
 
+/* Three-column Hero Layout */
+
 .hero-content {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: 1.1fr 1.15fr 0.75fr;
     align-items: center;
-    gap: 70px;
+    gap: 35px;
+}
+
+.hero-text {
+    min-width: 0;
 }
 
 .eyebrow {
@@ -282,7 +288,28 @@ video {
     transform: translateY(-3px);
 }
 
+/* Dashboard Image */
+
+.hero-dashboard {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-dashboard img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* Personal Photo */
+
 .hero-image {
+    min-width: 0;
     display: flex;
     justify-content: center;
     align-items: center;
