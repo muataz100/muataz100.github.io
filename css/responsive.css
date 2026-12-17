@@ -36,7 +36,16 @@
     }
 
     .hero-content {
-        gap: 35px;
+        grid-template-columns: 1.05fr 1fr 0.7fr;
+        gap: 22px;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.2rem, 4vw, 3.5rem);
+    }
+
+    .hero h2 {
+        font-size: 1.45rem;
     }
 
     .section {
@@ -70,9 +79,44 @@
         padding-bottom: 8px;
     }
 
+    /* Stack Hero Elements on Tablets */
+
+    .hero {
+        min-height: auto;
+        padding: 75px 0;
+    }
+
     .hero-content {
-        grid-template-columns: 1fr 0.75fr;
-        gap: 25px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 35px;
+        text-align: center;
+    }
+
+    .hero-image {
+        order: -1;
+    }
+
+    .hero-dashboard {
+        order: 0;
+        width: 100%;
+        max-width: 650px;
+        margin-inline: auto;
+    }
+
+    .hero-text {
+        order: 1;
+    }
+
+    .hero-text > p:not(.eyebrow) {
+        margin-inline: auto;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .photo-placeholder {
+        width: min(55%, 280px);
     }
 
     .hero h1 {
@@ -127,13 +171,45 @@
 
     .hero {
         min-height: auto;
-        padding: 65px 0;
+        padding: 55px 0;
     }
 
     .hero-content {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         text-align: center;
-        gap: 40px;
+        gap: 32px;
+    }
+
+    /* Personal Photo First */
+
+    .hero-image {
+        order: -1;
+    }
+
+    .photo-placeholder {
+        width: min(70%, 260px);
+    }
+
+    /* Dashboard Second */
+
+    .hero-dashboard {
+        order: 0;
+        width: 100%;
+        max-width: 100%;
+        margin-inline: auto;
+    }
+
+    .hero-dashboard img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+    /* Introduction Last */
+
+    .hero-text {
+        order: 1;
+        min-width: 0;
     }
 
     .hero-text > p:not(.eyebrow) {
@@ -143,14 +219,6 @@
     .hero-actions {
         justify-content: center;
         flex-wrap: wrap;
-    }
-
-    .hero-image {
-        order: -1;
-    }
-
-    .photo-placeholder {
-        width: min(70%, 260px);
     }
 
     .hero h1 {
@@ -232,6 +300,10 @@
     .section-title {
         font-size: 1.8rem;
     }
+
+    .hero-content {
+        gap: 28px;
+    }
 }
 
 /* 6. Overflow Protection */
@@ -249,8 +321,17 @@
     .container,
     .section,
     .hero,
+    .hero-content,
+    .hero-text,
+    .hero-dashboard,
+    .hero-image,
     .project-card {
         min-width: 0;
+    }
+
+    .hero-dashboard img {
+        max-width: 100%;
+        height: auto;
     }
 }
 
