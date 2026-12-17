@@ -24,6 +24,7 @@
 
     --container-width: 1160px;
     --header-height: 82px;
+    --section-scroll-gap: 16px;
 
     --radius-small: 8px;
     --radius-medium: 16px;
@@ -44,7 +45,9 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 110px;
+    scroll-padding-top: calc(
+        var(--header-height) + var(--section-scroll-gap)
+    );
 }
 
 body {
@@ -85,7 +88,6 @@ video {
 
 .section {
     padding: 100px 0;
-    scroll-margin-top: 110px;
 }
 
 .section-alt {
