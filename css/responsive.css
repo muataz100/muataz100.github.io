@@ -91,10 +91,6 @@
 /* 4. Mobile Devices */
 
 @media (max-width: 600px) {
-    html {
-        scroll-padding-top: 20px;
-    }
-
     .container {
         width: 90%;
     }
