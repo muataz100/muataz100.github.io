@@ -37,7 +37,7 @@
     /* Dashboard Effects Controls */
     --dashboard-float-duration: 7s;
     --dashboard-glow-duration: 5s;
-    --dashboard-glow-opacity: 0.48;
+    --dashboard-glow-opacity: 0.72;
 
     /* Light Sweep Controls */
     --dashboard-sweep-duration: 8s;
@@ -353,20 +353,21 @@ video {
     position: absolute;
     z-index: 0;
 
-    width: 78%;
-    height: 72%;
-    left: 11%;
-    top: 14%;
+    /* Extend beyond the image so the glow remains visible around its edges */
+    width: 122%;
+    height: 112%;
+    left: -11%;
+    top: -6%;
 
     background: radial-gradient(
         ellipse at center,
-        rgba(196, 166, 106, 0.28) 0%,
-        rgba(196, 166, 106, 0.12) 38%,
-        rgba(119, 125, 69, 0.06) 62%,
-        transparent 78%
+        rgba(196, 166, 106, 0.38) 0%,
+        rgba(196, 166, 106, 0.22) 40%,
+        rgba(119, 125, 69, 0.10) 68%,
+        transparent 86%
     );
 
-    filter: blur(30px);
+    filter: blur(34px);
     opacity: var(--dashboard-glow-opacity);
     pointer-events: none;
 
@@ -424,12 +425,12 @@ video {
 @keyframes dashboardGlow {
     0%,
     100% {
-        opacity: 0.35;
+        opacity: 0.58;
         transform: scale(0.96);
     }
 
     50% {
-        opacity: 0.65;
+        opacity: 0.82;
         transform: scale(1.04);
     }
 }
