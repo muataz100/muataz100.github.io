@@ -96,5 +96,96 @@ document.addEventListener("DOMContentLoaded", () => {
     // Set the initial active link
     updateActiveNavigation();
 
+    // =========================================
+    // Dashboard Interactive 3D Tilt
+    // =========================================
+
+    const dashboard = document.querySelector(".hero-dashboard");
+    const dashboardImage = dashboard
+        ? dashboard.querySelector('img[src$="Dashboard2.png"]')
+        : null;
+
+    const reducedMotionPreference = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    const finePointerAvailable = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    );
+
+    if (
+        dashboard &&
+        dashboardImage &&
+        !dashboard.classList.contains("effects-disabled") &&
+        !reducedMotionPreference.matches &&
+        finePointerAvailable.matches
+    ) {
+        const maxTilt = 4;
+
+        const resetDashboardTilt = () => {
+            dashboardImage.style.setProperty(
+                "--dashboard-rotate-x",
+                "0deg"
+            );
+
+            dashboardImage.style.setProperty(
+                "--dashboard-rotate-y",
+                "0deg"
+            );
+        };
+
+        const handleDashboardPointerMove = (event) => {
+            if (
+                dashboard.classList.contains("effects-disabled") ||
+                reducedMotionPreference.matches
+            ) {
+                resetDashboardTilt();
+                return;
+            }
+
+            const bounds = dashboard.getBoundingClientRect();
+
+            const centerX = bounds.left + bounds.width / 2;
+            const centerY = bounds.top + bounds.height / 2;
+
+            const normalizedX = (event.clientX - centerX) /
+                (bounds.width / 2);
+
+            const normalizedY = (event.clientY - centerY) /
+                (bounds.height / 2);
+
+            const rotateY = normalizedX * maxTilt;
+            const rotateX = normalizedY * -maxTilt;
+
+            dashboardImage.style.setProperty(
+                "--dashboard-rotate-x",
+                `${rotateX.toFixed(2)}deg`
+            );
+
+            dashboardImage.style.setProperty(
+                "--dashboard-rotate-y",
+                `${rotateY.toFixed(2)}deg`
+            );
+        };
+
+        dashboard.addEventListener(
+            "pointermove",
+            handleDashboardPointerMove,
+            { passive: true }
+        );
+
+        dashboard.addEventListener(
+            "pointerleave",
+            resetDashboardTilt
+        );
+
+        // Keep the dashboard neutral if motion settings change
+        reducedMotionPreference.addEventListener("change", (event) => {
+            if (event.matches) {
+                resetDashboardTilt();
+            }
+        });
+    }
+
     document.documentElement.classList.add("js-enabled");
 });
