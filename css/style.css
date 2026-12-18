@@ -206,7 +206,7 @@ video {
 
 .hero-content {
     display: grid;
-    grid-template-columns: 1.1fr 1.15fr 0.75fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: center;
     gap: 35px;
 }
@@ -294,11 +294,20 @@ video {
     width: 100%;
     min-width: 0;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
+    align-self: start;
 }
 
-.hero-dashboard img {
+/* Hide the first dashboard image */
+
+.hero-dashboard img[src$="Dashboard.png"] {
+    display: none;
+}
+
+/* Display Dashboard2 only */
+
+.hero-dashboard img[src$="Dashboard2.png"] {
     display: block;
     width: 100%;
     height: auto;
