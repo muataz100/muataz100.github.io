@@ -38,6 +38,10 @@
     --dashboard-float-duration: 7s;
     --dashboard-glow-duration: 5s;
     --dashboard-glow-opacity: 0.48;
+
+    /* Light Sweep Controls */
+    --dashboard-sweep-duration: 8s;
+    --dashboard-sweep-opacity: 0.55;
 }
 
 /* 2. Reset and Base */
@@ -369,6 +373,39 @@ video {
     animation: dashboardGlow var(--dashboard-glow-duration) ease-in-out infinite;
 }
 
+/* Light Sweep - Moving Golden Reflection */
+
+.hero-dashboard::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+
+    top: 0;
+    bottom: 0;
+    left: -65%;
+    width: 48%;
+
+    background: linear-gradient(
+        110deg,
+        transparent 0%,
+        rgba(196, 166, 106, 0.02) 35%,
+        rgba(196, 166, 106, 0.16) 47%,
+        rgba(255, 245, 215, 0.24) 51%,
+        rgba(196, 166, 106, 0.08) 57%,
+        transparent 75%
+    );
+
+    opacity: var(--dashboard-sweep-opacity);
+    transform: skewX(-18deg);
+    pointer-events: none;
+    mix-blend-mode: screen;
+
+    animation: dashboardLightSweep
+        var(--dashboard-sweep-duration)
+        ease-in-out
+        infinite;
+}
+
 /* Dashboard Floating Animation */
 
 @keyframes dashboardFloat {
@@ -397,6 +434,20 @@ video {
     }
 }
 
+/* Moving Light Reflection Animation */
+
+@keyframes dashboardLightSweep {
+    0%,
+    15% {
+        left: -65%;
+    }
+
+    65%,
+    100% {
+        left: 125%;
+    }
+}
+
 /* Disable All Dashboard Effects
    Add class "effects-disabled" to .hero-dashboard
    to stop all dashboard effects.
@@ -406,7 +457,8 @@ video {
     animation: none;
 }
 
-.hero-dashboard.effects-disabled::before {
+.hero-dashboard.effects-disabled::before,
+.hero-dashboard.effects-disabled::after {
     display: none;
 }
 
@@ -690,6 +742,10 @@ video {
     .hero-dashboard::before {
         animation: none !important;
         opacity: 0.35;
+    }
+
+    .hero-dashboard::after {
+        display: none !important;
     }
 
     .hero-dashboard img[src$="Dashboard2.png"] {
