@@ -353,21 +353,22 @@ video {
     position: absolute;
     z-index: 0;
 
-    /* Extend beyond the image so the glow remains visible around its edges */
-    width: 122%;
-    height: 112%;
-    left: -11%;
-    top: -6%;
+    /* Create a visible golden halo around the image, not beneath its center */
+    width: 132%;
+    height: 126%;
+    left: -16%;
+    top: -13%;
 
     background: radial-gradient(
         ellipse at center,
-        rgba(196, 166, 106, 0.38) 0%,
-        rgba(196, 166, 106, 0.22) 40%,
-        rgba(119, 125, 69, 0.10) 68%,
-        transparent 86%
+        transparent 43%,
+        rgba(196, 166, 106, 0.34) 57%,
+        rgba(196, 166, 106, 0.26) 68%,
+        rgba(119, 125, 69, 0.14) 80%,
+        transparent 94%
     );
 
-    filter: blur(34px);
+    filter: blur(26px);
     opacity: var(--dashboard-glow-opacity);
     pointer-events: none;
 
