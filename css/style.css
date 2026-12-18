@@ -36,12 +36,8 @@
 
     /* Dashboard Effects Controls */
     --dashboard-float-duration: 7s;
-    --dashboard-glow-duration: 5s;
-    --dashboard-glow-opacity: 0.72;
-
-    /* Light Sweep Controls */
-    --dashboard-sweep-duration: 8s;
-    --dashboard-sweep-opacity: 0.55;
+    --dashboard-cloud-duration: 24s;
+    --dashboard-cloud-opacity: 0.42;
 }
 
 /* 2. Reset and Base */
@@ -346,66 +342,48 @@ video {
     will-change: transform;
 }
 
-/* Soft Ambient Golden Glow */
+/* Soft Moving Clouds - Behind the Dashboard */
 
-.hero-dashboard::before {
-    content: "";
-    position: absolute;
-    z-index: 0;
-
-    /* Create a visible golden halo around the image, not beneath its center */
-    width: 132%;
-    height: 126%;
-    left: -16%;
-    top: -13%;
-
-    background: radial-gradient(
-        ellipse at center,
-        transparent 43%,
-        rgba(196, 166, 106, 0.34) 57%,
-        rgba(196, 166, 106, 0.26) 68%,
-        rgba(119, 125, 69, 0.14) 80%,
-        transparent 94%
-    );
-
-    filter: blur(26px);
-    opacity: var(--dashboard-glow-opacity);
-    pointer-events: none;
-
-    animation: dashboardGlow var(--dashboard-glow-duration) ease-in-out infinite;
-}
-
-/* Light Sweep - Moving Golden Reflection */
-
+.hero-dashboard::before,
 .hero-dashboard::after {
     content: "";
     position: absolute;
-    z-index: 2;
-
-    top: 0;
-    bottom: 0;
-    left: -65%;
-    width: 48%;
-
-    background: linear-gradient(
-        110deg,
-        transparent 0%,
-        rgba(196, 166, 106, 0.02) 35%,
-        rgba(196, 166, 106, 0.16) 47%,
-        rgba(255, 245, 215, 0.24) 51%,
-        rgba(196, 166, 106, 0.08) 57%,
-        transparent 75%
-    );
-
-    opacity: var(--dashboard-sweep-opacity);
-    transform: skewX(-18deg);
+    z-index: 0;
     pointer-events: none;
+    border-radius: 50%;
+    filter: blur(28px);
     mix-blend-mode: screen;
+    will-change: transform, opacity;
+}
 
-    animation: dashboardLightSweep
-        var(--dashboard-sweep-duration)
-        ease-in-out
-        infinite;
+.hero-dashboard::before {
+    width: 78%;
+    height: 38%;
+    left: -12%;
+    top: 18%;
+    background:
+        radial-gradient(ellipse at 30% 50%,
+            rgba(220, 224, 214, 0.30) 0%,
+            rgba(174, 184, 169, 0.20) 34%,
+            rgba(125, 137, 124, 0.08) 58%,
+            transparent 76%);
+    opacity: var(--dashboard-cloud-opacity);
+    animation: dashboardCloudDrift var(--dashboard-cloud-duration) ease-in-out infinite alternate;
+}
+
+.hero-dashboard::after {
+    width: 82%;
+    height: 42%;
+    right: -14%;
+    bottom: 10%;
+    background:
+        radial-gradient(ellipse at 65% 50%,
+            rgba(226, 229, 221, 0.26) 0%,
+            rgba(177, 187, 174, 0.17) 36%,
+            rgba(123, 137, 125, 0.07) 60%,
+            transparent 78%);
+    opacity: calc(var(--dashboard-cloud-opacity) * 0.85);
+    animation: dashboardCloudDriftReverse calc(var(--dashboard-cloud-duration) * 1.2) ease-in-out infinite alternate;
 }
 
 /* Dashboard Floating Animation */
@@ -421,32 +399,23 @@ video {
     }
 }
 
-/* Gentle Golden Glow Animation */
+/* Slow, Gentle Cloud Movement */
 
-@keyframes dashboardGlow {
-    0%,
-    100% {
-        opacity: 0.58;
-        transform: scale(0.96);
+@keyframes dashboardCloudDrift {
+    0% {
+        transform: translate3d(-3%, 5%, 0) scale(0.92);
     }
-
-    50% {
-        opacity: 0.82;
-        transform: scale(1.04);
+    100% {
+        transform: translate3d(13%, -7%, 0) scale(1.12);
     }
 }
 
-/* Moving Light Reflection Animation */
-
-@keyframes dashboardLightSweep {
-    0%,
-    15% {
-        left: -65%;
+@keyframes dashboardCloudDriftReverse {
+    0% {
+        transform: translate3d(4%, -4%, 0) scale(1.08);
     }
-
-    65%,
     100% {
-        left: 125%;
+        transform: translate3d(-12%, 7%, 0) scale(0.94);
     }
 }
 
@@ -741,13 +710,10 @@ video {
         animation: none !important;
     }
 
-    .hero-dashboard::before {
-        animation: none !important;
-        opacity: 0.35;
-    }
-
+    .hero-dashboard::before,
     .hero-dashboard::after {
-        display: none !important;
+        animation: none !important;
+        opacity: 0.18;
     }
 
     .hero-dashboard img[src$="Dashboard2.png"] {
