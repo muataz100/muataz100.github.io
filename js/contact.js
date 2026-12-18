@@ -1,4 +1,3 @@
-
 /* =========================================
    MUATAZ | Contact Management
    Bilingual Contact Information
@@ -45,29 +44,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         item.className = `contact-item contact-item-${type}`;
 
-        /* Contact Icon */
-
-        const icon = document.createElement("img");
-
-        icon.className = "contact-icon";
-
-        icon.src = contactIcons[type];
-
-        icon.alt = contactLabels[currentLanguage][type];
-
-        icon.setAttribute("aria-hidden", "true");
-
-        icon.draggable = false;
-
-        /* Contact Text */
-
-        const textContent = document.createElement("div");
-
-        textContent.className = "contact-item-content";
+        /* Original Contact Heading */
 
         const heading = document.createElement("h3");
 
         heading.textContent = contactLabels[currentLanguage][type];
+
+        /* Original Contact Content */
 
         const content = document.createElement("p");
 
@@ -121,9 +104,23 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         }
 
-        textContent.append(heading, content);
+        /* Contact Icon Only */
 
-        item.append(icon, textContent);
+        const icon = document.createElement("img");
+
+        icon.className = "contact-icon";
+
+        icon.src = contactIcons[type];
+
+        icon.alt = "";
+
+        icon.setAttribute("aria-hidden", "true");
+
+        icon.draggable = false;
+
+        /* Preserve Original Text Structure */
+
+        item.append(heading, content, icon);
 
         return item;
     }
