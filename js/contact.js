@@ -2,6 +2,7 @@
 /* =========================================
    MUATAZ | Contact Management
    Bilingual Contact Information
+   Static Contact Icons
    ========================================= */
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -31,11 +32,38 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     };
 
+    const contactIcons = {
+        email: "assets/icons/email.png",
+        phone: "assets/icons/phone.png",
+        whatsapp: "assets/icons/whatsapp.png",
+        location: "assets/icons/location.png"
+    };
+
     function createContactItem(type, value) {
 
         const item = document.createElement("div");
 
-        item.className = "contact-item";
+        item.className = `contact-item contact-item-${type}`;
+
+        /* Contact Icon */
+
+        const icon = document.createElement("img");
+
+        icon.className = "contact-icon";
+
+        icon.src = contactIcons[type];
+
+        icon.alt = contactLabels[currentLanguage][type];
+
+        icon.setAttribute("aria-hidden", "true");
+
+        icon.draggable = false;
+
+        /* Contact Text */
+
+        const textContent = document.createElement("div");
+
+        textContent.className = "contact-item-content";
 
         const heading = document.createElement("h3");
 
@@ -93,7 +121,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         }
 
-        item.append(heading, content);
+        textContent.append(heading, content);
+
+        item.append(icon, textContent);
 
         return item;
     }
