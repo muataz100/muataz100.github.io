@@ -1,3 +1,4 @@
+
 /* =========================================
    MUATAZ | Contact Management
    Bilingual Contact Information
@@ -44,13 +45,13 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         item.className = `contact-item contact-item-${type}`;
 
-        /* Original Contact Heading */
+        // Contact Heading
 
         const heading = document.createElement("h3");
 
         heading.textContent = contactLabels[currentLanguage][type];
 
-        /* Original Contact Content */
+        // Contact Content
 
         const content = document.createElement("p");
 
@@ -59,9 +60,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             const link = document.createElement("a");
 
             link.href = `mailto:${value}`;
-
             link.textContent = value;
-
             link.dir = "ltr";
 
             content.appendChild(link);
@@ -71,9 +70,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             const link = document.createElement("a");
 
             link.href = `tel:${value.replace(/[^\d+]/g, "")}`;
-
             link.textContent = value;
-
             link.dir = "ltr";
 
             content.appendChild(link);
@@ -85,13 +82,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             const whatsappNumber = value.replace(/\D/g, "");
 
             link.href = `https://wa.me/${whatsappNumber}`;
-
             link.target = "_blank";
-
             link.rel = "noopener noreferrer";
-
             link.textContent = value;
-
             link.dir = "ltr";
 
             content.appendChild(link);
@@ -104,21 +97,17 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         }
 
-        /* Contact Icon Only */
+        // Add Icon Only
 
         const icon = document.createElement("img");
 
         icon.className = "contact-icon";
-
         icon.src = contactIcons[type];
-
         icon.alt = "";
-
         icon.setAttribute("aria-hidden", "true");
-
         icon.draggable = false;
 
-        /* Preserve Original Text Structure */
+        // Keep Original Content + One Icon
 
         item.append(heading, content, icon);
 
@@ -130,6 +119,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         if (!contact) {
             return;
         }
+
+        // Prevent Duplicate Contact Items
 
         contactContainer.replaceChildren();
 
