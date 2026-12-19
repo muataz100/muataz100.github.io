@@ -11,7 +11,7 @@ html[dir="rtl"] {
 
 html[dir="rtl"] body {
     text-align: right;
-    font-family: Calibri,, Arial, sans-serif;
+    font-family: Calibri, Arial, sans-serif;
 }
 
 /* 2. Header */
