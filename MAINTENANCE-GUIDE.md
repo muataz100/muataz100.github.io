@@ -27,15 +27,18 @@ The project follows a modular architecture that separates content, presentation,
 ```text
 /
 ├── index.html
+├── resume.html
 ├── css/
 │   ├── style.css
 │   ├── responsive.css
-│   └── rtl.css
+│   ├── rtl.css
+│   └── resume.css
 ├── js/
 │   ├── main.js
 │   ├── language.js
 │   ├── projects.js
-│   └── contact.js
+│   ├── contact.js
+│   └── resume.js
 ├── data/
 │   ├── content-en.json
 │   ├── content-ar.json
@@ -45,6 +48,8 @@ The project follows a modular architecture that separates content, presentation,
 │   ├── images/
 │   ├── videos/
 │   └── cv/
+│       ├── Resume-ENG.pdf
+│       └── Resume-AR.pdf
 └── MAINTENANCE-GUIDE.md
 ```
 
@@ -155,6 +160,41 @@ Requirements:
 - Both documents should be checked after replacement.
 - Do not change filenames without updating the references in `index.html`.
 
+### 6.1. Current Resume File Implementation
+
+The current Resume Viewer implementation uses the following PDF files:
+
+- `assets/cv/Resume-ENG.pdf`: English CV.
+- `assets/cv/Resume-AR.pdf`: Arabic CV.
+
+These are the actual filenames currently referenced by the Resume Viewer page.
+
+The filenames listed under Section 6 above represent the previously documented expected filenames. When maintaining the current implementation, use the actual filenames listed in this subsection unless the project files and all related references are intentionally updated.
+
+### Resume Viewing and Downloading
+
+The website provides separate viewing and downloading actions for both CV versions.
+
+**Viewing links:**
+
+- English CV: `resume.html?lang=en`
+- Arabic CV: `resume.html?lang=ar`
+
+Both links open the shared Resume Viewer page, with the requested language passed through the URL query parameter.
+
+**Downloading links:**
+
+The download actions on the homepage point directly to the corresponding PDF files.
+
+Keep viewing and downloading as separate actions:
+- View links open the Resume Viewer page.
+- Download links download the corresponding PDF document.
+
+When replacing either CV document:
+- Preserve the current filename, or update every reference to the file.
+- Test both viewing and downloading actions.
+- Confirm that the correct language is displayed.
+
 ## 7. CSS and Design Maintenance
 
 - `style.css`: Main website styles, design tokens, and shared components.
@@ -173,6 +213,25 @@ Avoid unnecessary duplication and conflicting CSS rules.
 
 Preserve the charcoal, olive, and subtle gold visual identity.
 
+### Resume Viewer Styles
+
+The Resume Viewer has its own stylesheet:
+
+`css/resume.css`
+
+This file controls the presentation of the dedicated CV viewing page.
+
+Use it for:
+- Resume Viewer layout.
+- Header and navigation elements.
+- Page title and return button styling.
+- Embedded PDF viewing area.
+- Responsive styling for smaller screens.
+
+Keep Resume Viewer-specific styles in `resume.css` rather than unnecessarily adding them to the main website stylesheet.
+
+When changing the Resume Viewer design, test both Arabic and English versions and verify the layout on desktop and mobile devices.
+
 ## 8. JavaScript Maintenance
 
 - `main.js`: General website initialization, copyright year, and navigation behavior.
@@ -183,6 +242,59 @@ Preserve the charcoal, olive, and subtle gold visual identity.
 Keep each file focused on its assigned responsibility.
 
 When changing JSON structures, review the JavaScript that reads those structures to prevent integration errors.
+
+### Resume Viewer Language Control
+
+The Resume Viewer uses a separate JavaScript file:
+
+`js/resume.js`
+
+This file is responsible for the language behavior of the dedicated Resume Viewer page.
+
+Its responsibilities include:
+
+1. Reading the language parameter from the page URL using `URLSearchParams`.
+2. Accepting `ar` or `en` as supported language values.
+3. Using English as the default language when the URL parameter is missing or invalid.
+4. Selecting the corresponding PDF file:
+   - `Resume-ENG.pdf` for English.
+   - `Resume-AR.pdf` for Arabic.
+5. Updating the page language and text direction:
+   - English: `lang="en"` and `dir="ltr"`.
+   - Arabic: `lang="ar"` and `dir="rtl"`.
+6. Updating the page title.
+7. Updating the Resume Viewer heading and return button text.
+
+### Separation of Language Responsibilities
+
+The two language-related JavaScript files have different responsibilities:
+
+| File | Responsibility |
+|---|---|
+| `js/language.js` | Controls translation and language behavior of the main portfolio website. |
+| `js/resume.js` | Controls language selection and PDF display on the dedicated Resume Viewer page. |
+
+Do not merge these responsibilities or assume that modifying the main website language system automatically updates the Resume Viewer.
+
+When modifying either file, test its corresponding page independently.
+
+### Resume Viewer HTML Integration
+
+The dedicated viewing page is:
+
+`resume.html`
+
+It references:
+- `css/resume.css` for page styling.
+- `js/resume.js` for language selection and PDF loading.
+
+The page contains an embedded PDF viewing area that displays the selected CV document.
+
+When modifying the Resume Viewer HTML:
+- Preserve the element IDs expected by `resume.js`.
+- Ensure stylesheet and script paths remain correct.
+- Keep the PDF viewing element available for the JavaScript file.
+- Test both language query parameters after changes.
 
 ## 9. Approved Skills and Professional Accuracy
 
@@ -223,6 +335,35 @@ Before publishing changes, verify:
 - No horizontal overflow occurs on mobile devices.
 - The website works on desktop, tablet, and mobile.
 - The complete website content remains professionally accurate.
+
+### 11.1. Resume Viewer Testing
+
+Before publishing any changes related to the Resume Viewer, verify the following:
+
+| Test | Expected Result |
+|---|---|
+| View English CV | Opens the Resume Viewer and displays the English PDF. |
+| View Arabic CV | Opens the Resume Viewer and displays the Arabic PDF. |
+| Download English CV | Downloads the English PDF directly. |
+| Download Arabic CV | Downloads the Arabic PDF directly. |
+| Back to Website | Returns to the main portfolio homepage. |
+| English page direction | Displays in LTR direction. |
+| Arabic page direction | Displays in RTL direction. |
+| English page text | Displays the English heading and return button. |
+| Arabic page text | Displays the Arabic heading and return button. |
+| Invalid or missing language parameter | Defaults to the English version. |
+
+Also verify:
+- Both PDF files load successfully.
+- The PDF viewing area is visible and usable.
+- No JavaScript console errors occur.
+- The page works on desktop and mobile.
+- All local file references are correct.
+
+Test the following URLs when checking the published website:
+
+- `https://muataz100.github.io/resume.html?lang=en`
+- `https://muataz100.github.io/resume.html?lang=ar`
 
 ## 12. Hosting and Future Development
 
