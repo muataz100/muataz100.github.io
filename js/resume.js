@@ -1,4 +1,4 @@
-```javascript
+
 /* ==============================
    RESUME PAGE LANGUAGE CONTROL
 ================================ */
@@ -41,4 +41,3 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 });
-```
