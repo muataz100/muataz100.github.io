@@ -1,0 +1,132 @@
+
+/* ==============================
+   RESUME PAGE
+================================ */
+
+:root {
+    --resume-bg: #171914;
+    --resume-surface: #25291f;
+    --resume-olive: #777d45;
+    --resume-gold: #c4a66a;
+    --resume-text: #f2f0e8;
+    --resume-muted: #c5c4b9;
+    --resume-border: rgba(196, 166, 106, 0.25);
+}
+
+/* General */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--resume-bg);
+    color: var(--resume-text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Header */
+
+.resume-header {
+    min-height: 82px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: var(--resume-surface);
+    border-bottom: 1px solid var(--resume-border);
+}
+
+.resume-logo {
+    color: var(--resume-gold);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.resume-header h1 {
+    color: var(--resume-text);
+    font-size: 21px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.back-button {
+    padding: 11px 20px;
+    border: 1px solid var(--resume-gold);
+    border-radius: 6px;
+    color: var(--resume-gold);
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.back-button:hover {
+    background: var(--resume-gold);
+    color: var(--resume-bg);
+}
+
+/* PDF Viewer */
+
+.resume-main {
+    width: 100%;
+    min-height: calc(100vh - 82px);
+    padding: 25px 5%;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+}
+
+#resume-frame {
+    width: 100%;
+    max-width: 1200px;
+    min-height: calc(100vh - 132px);
+    border: 1px solid var(--resume-border);
+    border-radius: 6px;
+    background: #ffffff;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+    .resume-header {
+        min-height: 75px;
+        padding: 12px 4%;
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .resume-logo {
+        font-size: 20px;
+    }
+
+    .resume-header h1 {
+        order: 3;
+        width: 100%;
+        font-size: 17px;
+    }
+
+    .back-button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .resume-main {
+        min-height: calc(100vh - 75px);
+        padding: 12px 3%;
+    }
+
+    #resume-frame {
+        min-height: calc(100vh - 105px);
+    }
+}
